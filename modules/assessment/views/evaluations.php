@@ -22,8 +22,18 @@ table td img {
         <form action="" method="post" enctype="multipart/form-data">
             <?= csrf_field() ?>
             <div class="form-group mb-3">
+                <label for="" class="mb-2">Judul</label>
+                <p><?=$data->title?></p>
+            </div>
+            <div class="form-group mb-3">
+                <label for="" class="mb-2">Deskripsi</label>
+                <?=$data->description?>
+            </div>
+            <div class="form-group mb-3">
                 <label for="" class="mb-2">File</label>
+                <?php if($data->file): ?>
                 <iframe src="<?=asset($data->file->name)?>" frameborder="0" width="100%" height="500px"></iframe>
+                <?php endif ?>
             </div>
             <div class="form-group mb-3">
                 <label for="" class="mb-2"><?= __('assessment.label.notes') ?></label>

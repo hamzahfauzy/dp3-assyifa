@@ -64,7 +64,8 @@ $menu = [
             ],
             [
                 'label' => 'Kinerja Utama',
-                'route' => routeTo('crud/index',['table'=>'assessment_evaluations']),
+                // 'route' => routeTo('crud/index',['table'=>'assessment_evaluations']),
+                'route' => routeTo('assessment/iku/index'),
                 'activeState' => 'assessment.assessment_evaluations',
             ],
             [
