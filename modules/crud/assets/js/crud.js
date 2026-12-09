@@ -1,4 +1,7 @@
-$('.datatable-crud').dataTable({
+window.crudDataTable = $('.datatable-crud')
+.on('draw.dt', function (e, settings, json, xhr) {
+    document.querySelector('.datatable-crud').parentNode.classList.add('table-responsive')
+}).DataTable({
     // stateSave:true,
     pagingType: 'full_numbers_no_ellipses',
     processing: true,

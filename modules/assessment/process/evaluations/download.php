@@ -13,6 +13,12 @@ $db->query = "SELECT
                 LEFT JOIN users AS evl ON evl.id = assessment_evaluations.evaluator_id
                 LEFT JOIN media ON media.id = assessment_evaluations.media_id 
                 WHERE assessment_evaluations.work_date BETWEEN '$_GET[date_from]' AND '$_GET[date_end]'";
+
+if(isset($_GET['user_id']))
+{
+    $db->query .= " AND assessment_evaluations.user_id = ".$_GET['user_id'];
+}
+
 $data = $db->exec('all');
 
 header("Content-type: application/vnd-ms-excel");

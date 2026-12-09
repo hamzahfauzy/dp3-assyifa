@@ -119,7 +119,7 @@
                             <form action="/assessment/performances/upload" id="uploadFile" style="display:none" enctype="multipart/form-data" method="POST">
                                 <?=csrf_field()?>
                                 <input type="hidden" name="performance_id" value="<?=$_GET['id']?>">
-                                <input type="file" name="file" id="file" style="opacity:0" onchange="document.querySelector('#uploadFile').submit()">
+                                <input type="file" name="files[]" id="file" multiple style="opacity:0" onchange="document.querySelector('#uploadFile').submit()">
                             </form>
                         </div>
                     </div>

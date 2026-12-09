@@ -96,18 +96,21 @@ class Form
             else
             {
                 $options = str_replace('options:','', $type);
+                $isSelected = function($val, $value){
+                    return is_array($value) ? in_array($val, $value) : $val == $value;
+                };
                 if(isJson($options))
                 {
 
                     $options = json_decode($options);
                     foreach($options as $key => $val)
-                        $lists .= "<option value='$val' ".($val==$value?'selected=""':'').">$key</option>";
+                        $lists .= "<option value='$val' ".($isSelected($val, $value)?'selected=""':'').">$key</option>";
                 }
                 else
                 {
                     $options = explode('|',$options);
                     foreach($options as $option)
-                        $lists .= "<option value='$option' ".($option==$value?'selected=""':'').">$option</option>";
+                        $lists .= "<option value='$option' ".($isSelected($option, $value)?'selected=""':'').">$option</option>";
                 }
             }
             

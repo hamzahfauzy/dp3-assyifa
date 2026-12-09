@@ -3,6 +3,13 @@
 table td img {
     max-width:150px;
 }
+table td {
+    padding: 5px !important;
+}
+.section-number {
+    min-width: 45px !important;
+    text-align: center;
+}
 @media print
 {    
     .no-print, .no-print *
@@ -15,13 +22,13 @@ table td img {
     <div class="card-header d-flex flex-grow-1 align-items-center no-print">
         <p class="h4 m-0"><?php get_title() ?></p>
         <div class="right-button ms-auto">
-            <button class="btn btn-info" onclick="window.print()"><i class="fas fa-print"></i> Cetak</button>
+            <a class="btn btn-info" href="<?=routeTo('assessment/reports/print', $_GET)?>" target="_blank"><i class="fas fa-print"></i> Cetak</a>
         </div>
     </div>
     <div class="card-body">
         <table class="table table-bordered mb-4">
             <tr>
-                <td rowspan="11">1</td>
+                <td rowspan="11" class="section-number">1</td>
                 <td colspan="4"><b>YANG DINILAI</b></td>
             </tr>
             <tr>
@@ -41,11 +48,11 @@ table td img {
                 <td colspan="3"></td>
             </tr>
             <tr>
-                <td>- Struktural</td>
+                <td><span class="pe-3"></span> - Struktural</td>
                 <td colspan="3"><?=$user->profile?->jab_struktural?></td>
             </tr>
             <tr>
-                <td>- Akademik</td>
+                <td><span class="pe-3"></span> - Akademik</td>
                 <td colspan="3"><?=$user->profile?->jab_akademik?></td>
             </tr>
             <tr>
@@ -53,21 +60,21 @@ table td img {
                 <td colspan="7"></td>
             </tr>
             <tr>
-                <td>- Perguruan Tinggi</td>
+                <td><span class="pe-3"></span> - Perguruan Tinggi</td>
                 <td colspan="3"><?=$user->profile?->perguruan_tinggi?></td>
             </tr>
             <tr>
-                <td>- Fakultas</td>
+                <td><span class="pe-3"></span> - Fakultas</td>
                 <td colspan="3"><?=$user->profile?->fakultas?></td>
             </tr>
             <tr>
-                <td>- Program Studi</td>
+                <td><span class="pe-3"></span> - Program Studi</td>
                 <td colspan="3"><?=$user->profile?->program_studi?></td>
             </tr>
 
             <?php foreach($records as $index => $record): ?>
             <tr>
-                <td rowspan="11"><?=$index+2?></td>
+                <td rowspan="11" class="section-number"><?=$index+2?></td>
                 <td colspan="4"><b><?=ucwords($record->record_type)?> PENILAI</b></td>
             </tr>
             <tr>
@@ -87,11 +94,11 @@ table td img {
                 <td colspan="3"></td>
             </tr>
             <tr>
-                <td>- Struktural</td>
+                <td><span class="pe-3"></span> - Struktural</td>
                 <td colspan="3"><?=$record->assessor->profile?->jab_struktural?></td>
             </tr>
             <tr>
-                <td>- Akademik</td>
+                <td><span class="pe-3"></span> - Akademik</td>
                 <td colspan="3"><?=$record->assessor->profile?->jab_akademik?></td>
             </tr>
             <tr>
@@ -99,27 +106,28 @@ table td img {
                 <td colspan="7"></td>
             </tr>
             <tr>
-                <td>- Perguruan Tinggi</td>
+                <td><span class="pe-3"></span> - Perguruan Tinggi</td>
                 <td colspan="3"><?=$record->assessor->profile?->perguruan_tinggi?></td>
             </tr>
             <tr>
-                <td>- Fakultas</td>
+                <td><span class="pe-3"></span> - Fakultas</td>
                 <td colspan="3"><?=$record->assessor->profile?->fakultas?></td>
             </tr>
             <tr>
-                <td>- Program Studi</td>
+                <td><span class="pe-3"></span> - Program Studi</td>
                 <td colspan="3"><?=$record->assessor->profile?->program_studi?></td>
             </tr>
             <?php endforeach ?>
 
             <tr>
-                <td rowspan="<?=5+count($categories)?>"><?= count($records)+2 ?></td>
-                <td colspan="4" class="text-center"><b>PENILAIAN</b></td>
+                <td rowspan="<?=5+count($categories)?>" class="section-number"><?= count($records)+2 ?></td>
+                <td class="text-center"><b>PENILAIAN</b></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
-                <td rowspan="2"><b>UNSUR YANG DINILAI</b></td>
+                <td rowspan="2" class="text-center align-middle"><b>UNSUR YANG DINILAI</b></td>
                 <td colspan="2" class="text-center"><b>NILAI</b></td>
-                <td rowspan="2" class="text-center"><b>KETERANGAN</b></td>
+                <td rowspan="2" class="text-center align-middle"><b>KETERANGAN</b></td>
             </tr>
             <tr>
                 <td class="text-center"><b>ANGKA</b></td>

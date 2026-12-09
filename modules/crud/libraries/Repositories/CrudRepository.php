@@ -396,7 +396,8 @@ class CrudRepository
                 $data_value = "";
                 if(is_array($field))
                 {
-                    $data_value = \Core\Form::getData($field['type'],$d->{$col},true);
+                    $keyColumn = isset($field['value']) && !is_callable($field['value']) ? $field['value'] : $d->{$col};
+                    $data_value = \Core\Form::getData($field['type'],$keyColumn,true);
                     if($field['type'] == 'number')
                     {
                         $data_value = (int) $data_value;
@@ -406,6 +407,11 @@ class CrudRepository
                     if($field['type'] == 'file')
                     {
                         $data_value = '<a href="'.asset($data_value).'" target="_blank">Lihat File</a>';
+                    }
+
+                    if(isset($field['value']) && is_callable($field['value']))
+                    {
+                        $data_value = $field['value']($data_value, $d);
                     }
                 }
                 else

@@ -70,7 +70,7 @@ tinymce.init({
   toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
 });
 </script>");
-Page::pushHead('<style>.select2,.select2-selection{height:38px!important;}.select2-container--default .select2-selection--single .select2-selection__rendered{line-height:38px!important;}.select2-selection__arrow{height:34px!important;}</style>');
+Page::pushHead('<style>.select2,.select2-selection{min-height:38px!important;}.select2-container--default .select2-selection--single .select2-selection__rendered{line-height:38px!important;}.select2-selection__arrow{height:34px!important;}</style>');
 Page::pushFoot('<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>');
 Page::pushFoot("<script src='".asset('assets/crud/js/crud.js')."'></script>");
 

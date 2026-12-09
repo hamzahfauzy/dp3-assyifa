@@ -49,7 +49,8 @@ $menu = [
             'assessment.assessment_evaluations',
             'assessment.standard_parameters',
             'assessment.target_indicators',
-            'assessment.performances'
+            'assessment.performances',
+            'assessment.tasks',
         ],
         'items' => [
             [
@@ -72,6 +73,11 @@ $menu = [
                 'label' => 'Kinerja Tambahan',
                 'route' => routeTo('crud/index',['table'=>'performances']),
                 'activeState' => 'assessment.performances',
+            ],
+            [
+                'label' => 'Instruksi Kerja',
+                'route' => routeTo('crud/index',['table'=>'tasks']),
+                'activeState' => 'assessment.tasks',
             ],
         ]
     ],

@@ -8,6 +8,7 @@
       </div>
       <div class="modal-body">
         <form action="/assessment/evaluations/print">
+            <input type="hidden" name="user_id" value="<?=isset($_GET['filter']) && isset($_GET['filter']['user_id']) ? $_GET['filter']['user_id']: 0?>">
             <div class="form-group mb-3">
                 <label for="" class="mb-2">Tanggal Awal</label>
                 <input type="date" class="form-control" name="date_from" value="<?=date('Y-m-01')?>">

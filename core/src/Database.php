@@ -283,7 +283,7 @@ class Database
                 if(!in_array(strtoupper($operator),['NOT IN','IN']))
                 {
                     // $val = isJson($val) ? $val : htmlspecialchars($val);
-                    $val = $this->connection->real_escape_string($val);
+                    $val = $val ? $this->connection->real_escape_string($val) : null;
                 }
                 if(in_array($val,$this->without_quote) || in_array(strtoupper($operator),['NOT IN','IN']))
                 $string .= "$key $operator $val";

@@ -18,3 +18,14 @@ function dashboardStatistic()
 
     return view('assessment/views/dashboard/statistic', compact('data'));
 }
+
+function excerpt($html, $length = 100)
+{
+    $text = trim(strip_tags($html));
+
+    if (mb_strlen($text) <= $length) {
+        return $text;
+    }
+
+    return mb_substr($text, 0, $length) . '...';
+}

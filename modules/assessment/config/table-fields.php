@@ -161,7 +161,10 @@ return [
     'performances' => [
         'parameter_id' => [
             'label' => 'Parameter',
-            'type' => 'options-obj:standard_parameters,id,description'
+            'type' => 'options-obj:standard_parameters,id,description',
+            'value' => function($value, $row){
+                return excerpt($value);
+            }
         ],
         'indicator_id' => [
             'label' => 'Indikator',
@@ -169,7 +172,10 @@ return [
         ],
         'description' => [
             'label' => 'Deskripsi',
-            'type' => 'textarea'
+            'type' => 'textarea',
+            'value' => function($value, $row){
+                return excerpt($value);
+            }
         ],
         'status' => [
             'label' => 'Status',
@@ -187,6 +193,36 @@ return [
         //     'label' => 'Nilai',
         //     'type' => 'number'
         // ]
+    ],
+
+    'tasks' => [
+        'title' => [
+            'label' => 'Judul',
+            'type' => 'text',
+        ],
+        'description' => [
+            'label' => 'Deskripsi',
+            'type' => 'textarea',
+            'value' => function($value, $row){
+                return excerpt($value);
+            }
+        ],
+        'status' => [
+            'label' => 'Status',
+            'type' => 'options:BARU|SEDANG DIKERJAKAN|SELESAI DIKERJAKAN|SEDANG DIPERIKSA|FEEDBACK|SELESAI',
+            'value' => function($value, $row){
+                $maps = [
+                    'BARU' => 'primary',
+                    'SEDANG DIKERJAKAN' => 'warning',
+                    'SELESAI DIKERJAKAN' => 'carrot',
+                    'SEDANG DIPERIKSA' => 'warning',
+                    'FEEDBACK' => 'warning',
+                    'SELESAI' => 'emerald'
+                ];
+
+                return '<span class="badge bg-'.$maps[$value].'">'.$value.'</span>';
+            }
+        ],
     ],
 
     'performance_users' => [

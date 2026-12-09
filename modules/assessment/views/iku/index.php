@@ -25,7 +25,10 @@ table td img {
                         <td><?=$index+1?></td>
                         <td><?=$record->name?></td>
                         <td>
+                            <?php /*
                             <a href="<?= routeTo('crud/index', ['table' => 'assessment_evaluations', 'filter' => ['user_id' => $record->id] ]) ?>" class="btn btn-primary">Lihat</a>
+                            */ ?>
+                            <a href="<?= routeTo('assessment/iku/detail', ['user_id' => $record->id]) ?>" class="btn btn-primary btn-sm">Lihat</a>
                         </td>
                     </tr>
                     <?php endforeach ?>

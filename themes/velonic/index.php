@@ -25,6 +25,15 @@
 
         <!-- Icons css -->
         <link href="<?=asset('assets/css/icons.min.css')?>" rel="stylesheet" type="text/css" />
+
+        <style>
+        .bg-carrot {
+            background-color: #e67e22;
+        }
+        .bg-emerald {
+            background-color: #2ecc71;
+        }
+        </style>
     </head>
 
     <body>

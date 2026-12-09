@@ -64,10 +64,17 @@ table td img {
                 endforeach;
                 ?>
             </table>
+            <h3>Penjelasan Dalam Angka</h3>
+            <ul>
+                <?php foreach($weights as $weight): ?>
+                <li><b><?=$weight->name?></b> = <?=number_format($weight->min, 0)?> - <?=number_format($weight->max, 0)?></li>
+                <?php endforeach ?>
+            </ul>
             <div class="form-group">
                 <button class="btn btn-primary">Submit</button>
             </div>
         </form>
+
     </div>
 </div>
 <?php get_footer() ?>

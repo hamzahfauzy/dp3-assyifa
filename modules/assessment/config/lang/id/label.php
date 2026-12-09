@@ -39,5 +39,7 @@ return [
 
     'standard_parameters' => 'Parameter Standar',
     'target_indicators' => 'Indikator Capaian',
-    'performances' => 'Kinerja Tambahan'
+    'performances' => 'Kinerja Tambahan',
+
+    'tasks' => 'Instruksi Kerja'
 ];

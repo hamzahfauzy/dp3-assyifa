@@ -27,35 +27,33 @@ table.table td, table.table th {
         <?php if ($error_msg) : ?>
         <div class="alert alert-danger"><?= $error_msg ?></div>
         <?php endif ?>
-        <div class="table-responsive">
-            <table class="table table-striped datatable-crud" style="width:100%">
-                <thead>
-                    <tr>
-                        <th width="20px">#</th>
-                        <?php 
-                        $isActionButton = false;
-                        foreach($fields as $field): 
-                            $label = $field;
-                            if(is_array($field))
-                            {
-                                $label = $field['label'];
-                            }
-                            if($label == '_action_button')
-                            {
-                                $isActionButton = true;
-                            }
-                            $label = $label == '_action_button' ? __('crud.label.action_button') : _ucwords($label);
-                        ?>
-                        <th><?=$label?></th>
-                        <?php endforeach ?>
-                        <?php if(!$isActionButton): ?>
-                        <th class="text-right">
-                        </th>
-                        <?php endif ?>
-                    </tr>
-                </thead>
-            </table>
-        </div>
+        <table class="table table-striped datatable-crud" style="width:100%">
+            <thead>
+                <tr>
+                    <th width="20px">#</th>
+                    <?php 
+                    $isActionButton = false;
+                    foreach($fields as $field): 
+                        $label = $field;
+                        if(is_array($field))
+                        {
+                            $label = $field['label'];
+                        }
+                        if($label == '_action_button')
+                        {
+                            $isActionButton = true;
+                        }
+                        $label = $label == '_action_button' ? __('crud.label.action_button') : _ucwords($label);
+                    ?>
+                    <th><?=$label?></th>
+                    <?php endforeach ?>
+                    <?php if(!$isActionButton): ?>
+                    <th class="text-right">
+                    </th>
+                    <?php endif ?>
+                </tr>
+            </thead>
+        </table>
     </div>
 </div>
 <?php get_footer() ?>

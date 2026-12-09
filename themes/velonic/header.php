@@ -41,6 +41,12 @@
         html[data-sidenav-size=condensed]:not([data-layout=topnav]) .wrapper .leftside-menu .logo, .leftside-menu {
             background-color: #FFF;
         }
+        .bg-carrot {
+            background-color: #e67e22;
+        }
+        .bg-emerald {
+            background-color: #2ecc71;
+        }
         </style>
     </head>
 

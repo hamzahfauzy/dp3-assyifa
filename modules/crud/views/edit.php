@@ -18,6 +18,7 @@
             foreach($fields as $key => $field): 
                 if($field == '_action_button') continue;
                 $label = $field;
+                $field_data = [];
                 $type  = "text";
                 $attr = [
                     'class'=>"form-control"
@@ -39,7 +40,10 @@
                 }
                 $label = _ucwords($label);
                 $fieldname = $type == 'file' ? $field : $tableName."[".$field."]";
-                $attr = array_merge($attr, ["placeholder"=>$label,"value"=>$old[$field]??($data->{$field} ?? '')]);
+                $attr = array_merge($attr, [
+                    "placeholder"=>$label,
+                    "value"=>$old[$field] ?? (isset($field_data['value']) && is_array($field_data['value']) ? $field_data['value'] : ($data->{$field} ?? ''))
+                ]);
                 if(isset($attr['multiple']))
                 {
                     $fieldname .= "[]";

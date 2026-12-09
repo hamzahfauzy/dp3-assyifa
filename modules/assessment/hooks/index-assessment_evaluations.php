@@ -14,6 +14,13 @@ if(!in_array(1, $roleIds) && !in_array(env('EVALUATOR_ROLE_ID'), $roleIds))
     $filter_query[] = 'user_id = '.auth()->id;
 }
 
+if(isset($_GET['month']))
+{
+    $month = $_GET['month'] < 10 ? '0'.$_GET['month'] : $_GET['month'];
+    $year = $_GET['year'] ? $_GET['year'] : date('Y');
+    $where = (!empty($where) ? ' AND ' : ' WHERE ') . 'DATE_FORMAT('.$this->table.'.work_date, "%Y-%m") = "'.$year.'-'.$month.'"';
+}
+
 if($filter || count($filter_query))
 {
     foreach($filter as $f_key => $f_value)
@@ -41,6 +48,7 @@ $baseQuery = "SELECT
     LEFT JOIN media ON media.id = $this->table.media_id 
     $where 
     ORDER BY ".$col_order." ".$order[0]['dir'];
+
 $db->query = $baseQuery." LIMIT $start,$length";
 
 $data  = $this->db->exec('all');

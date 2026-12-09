@@ -42,3 +42,4 @@ return view($view, compact(
     'error_msg',
     'old'
 ));
+?>

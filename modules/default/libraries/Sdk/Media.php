@@ -35,6 +35,33 @@ class Media
         return self::$db->insert(self::$tableName, $data);
     }
 
+    public static function multipleUpload(array $files, string $record_type = ''): array
+    {
+        $results = [];
+
+        $total = count($files['name']);
+
+        for ($i = 0; $i < $total; $i++) {
+
+            // Skip jika tidak ada file atau upload gagal
+            if ($files['error'][$i] !== UPLOAD_ERR_OK) {
+                continue;
+            }
+
+            $file = [
+                'name'     => $files['name'][$i],
+                'type'     => $files['type'][$i],
+                'tmp_name' => $files['tmp_name'][$i],
+                'error'    => $files['error'][$i],
+                'size'     => $files['size'][$i],
+            ];
+
+            $results[] = self::singleUpload($file, $record_type);
+        }
+
+        return $results;
+    }
+
     static function findById($id)
     {
         self::init();
